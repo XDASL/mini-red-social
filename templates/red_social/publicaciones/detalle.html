@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Detalle de Publicación{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 700px;">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Publicación #{{ publicacion.id }}</h5>
+        <a href="{% url 'publicacion_lista' %}" class="btn btn-sm btn-outline-secondary">Volver al listado</a>
+    </div>
+    <div class="card-body">
+        <div class="mb-3 p-3 bg-light rounded border">
+            <p class="mb-0" style="white-space: pre-line;">{{ publicacion.contenido }}</p>
+        </div>
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Autor:</dt>
+            <dd class="col-sm-8">{{ publicacion.autor.nombre }} ({{ publicacion.autor.rut }})</dd>
+
+            <dt class="col-sm-4">Visibilidad:</dt>
+            <dd class="col-sm-8">{{ publicacion.visibilidad }}</dd>
+
+            <dt class="col-sm-4">Estado:</dt>
+            <dd class="col-sm-8">{{ publicacion.estado }}</dd>
+
+            <dt class="col-sm-4">Habilitado:</dt>
+            <dd class="col-sm-8">{% if publicacion.habilitado %}Sí{% else %}No{% endif %}</dd>
+
+            <dt class="col-sm-4">Fecha Creación:</dt>
+            <dd class="col-sm-8">{{ publicacion.created_at|date:"d/m/Y H:i" }}</dd>
+
+            <dt class="col-sm-4">Última Actualización:</dt>
+            <dd class="col-sm-8">{{ publicacion.updated_at|date:"d/m/Y H:i" }}</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white text-end">
+        <a href="{% url 'publicacion_editar' publicacion.pk %}" class="btn btn-warning btn-sm">Editar</a>
+        <a href="{% url 'publicacion_eliminar' publicacion.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+    </div>
+</div>
+{% endblock %}

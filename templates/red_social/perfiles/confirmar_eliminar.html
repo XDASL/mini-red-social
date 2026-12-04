@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Eliminar Perfil{% endblock %}
+
+{% block content %}
+<div class="card border-danger shadow-sm mx-auto" style="max-width: 550px;">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0">Confirmar Eliminación</h5>
+    </div>
+    <div class="card-body">
+        <p>¿Estás seguro de que deseas eliminar el perfil de acceso <strong>"{{ perfil.nombre }}"</strong>?</p>
+        <p class="text-muted small mb-0">Esta acción eliminará también los usuarios asociados en cascada.</p>
+        <form method="post" class="mt-4 d-flex justify-content-end gap-2">
+            {% csrf_token %}
+            <a href="{{ cancel_url }}" class="btn btn-outline-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-danger">Sí, Eliminar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

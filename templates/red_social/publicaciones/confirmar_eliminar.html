@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Eliminar Publicación{% endblock %}
+
+{% block content %}
+<div class="card border-danger shadow-sm mx-auto" style="max-width: 550px;">
+    <div class="card-header bg-danger text-white">
+        <h5 class="mb-0">Confirmar Eliminación</h5>
+    </div>
+    <div class="card-body">
+        <p>
+            ¿Estás seguro de que deseas eliminar la publicación
+            <strong>#{{ publicacion.id }}</strong> de
+            <strong>{{ publicacion.autor.nombre }}</strong>?
+        </p>
+        <blockquote class="blockquote bg-light p-2 rounded small border-start border-3 border-danger">
+            "{{ publicacion.contenido|truncatechars:100 }}"
+        </blockquote>
+        <form method="post" class="mt-4 d-flex justify-content-end gap-2">
+            {% csrf_token %}
+            <a href="{{ cancel_url }}" class="btn btn-outline-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-danger">Sí, Eliminar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

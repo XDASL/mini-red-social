@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Registro de Auditoría{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="h4 mb-0">Bitácora de Auditoría</h2>
+        <small class="text-muted">Registro automático de operaciones del sistema (solo lectura)</small>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Fecha y Hora</th>
+                    <th>Acción Realizada</th>
+                    <th>Tabla Afectada</th>
+                    <th>ID Registro</th>
+                    <th>Responsable</th>
+                    <th class="text-end">Detalle</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reg in registros %}
+                <tr>
+                    <td>#{{ reg.id }}</td>
+                    <td class="small">{{ reg.fecha_evento|date:"d/m/Y H:i:s" }}</td>
+                    <td class="fw-semibold">{{ reg.accion_realizada }}</td>
+                    <td><span class="badge bg-dark">{{ reg.tabla_afectada }}</span></td>
+                    <td>#{{ reg.id_registro_afectado }}</td>
+                    <td>{{ reg.usuario_responsable.nombre|default:"Sistema / Admin" }}</td>
+                    <td class="text-end">
+                        <a href="{% url 'auditoria_detalle' reg.pk %}" class="btn btn-sm btn-outline-info">Ver</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="text-center py-4 text-muted">No hay eventos registrados en la bitácora.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

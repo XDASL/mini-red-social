@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Detalle de Interacción{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 650px;">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Interacción #{{ interaccion.id }}</h5>
+        <a href="{% url 'interaccion_lista' %}" class="btn btn-sm btn-outline-secondary">Volver al listado</a>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Usuario:</dt>
+            <dd class="col-sm-8">{{ interaccion.usuario.nombre }}</dd>
+
+            <dt class="col-sm-4">Publicación:</dt>
+            <dd class="col-sm-8">#{{ interaccion.publicacion.id }} - "{{
+                interaccion.publicacion.contenido|truncatechars:60 }}"</dd>
+
+            <dt class="col-sm-4">Tipo de Interacción:</dt>
+            <dd class="col-sm-8">{{ interaccion.tipo_interaccion }}</dd>
+
+            <dt class="col-sm-4">Comentario:</dt>
+            <dd class="col-sm-8">{{ interaccion.comentario|default:"No aplica" }}</dd>
+
+            <dt class="col-sm-4">Habilitado:</dt>
+            <dd class="col-sm-8">{% if interaccion.habilitado %}Sí{% else %}No{% endif %}</dd>
+
+            <dt class="col-sm-4">Fecha Creación:</dt>
+            <dd class="col-sm-8">{{ interaccion.created_at|date:"d/m/Y H:i" }}</dd>
+        </dl>
+    </div>
+    <div class="card-footer bg-white text-end">
+        <a href="{% url 'interaccion_editar' interaccion.pk %}" class="btn btn-warning btn-sm">Editar</a>
+        <a href="{% url 'interaccion_eliminar' interaccion.pk %}" class="btn btn-danger btn-sm">Eliminar</a>
+    </div>
+</div>
+{% endblock %}

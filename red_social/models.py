@@ -1,6 +1,5 @@
 from django.db import models
 
-# Constantes para mantener consistencia en los campos repetitivos
 str_habilitado = "Habilitado"
 str_fecha_creacion = "Fecha Creación"
 str_fecha_actualizacion = "Fecha Actualización"
@@ -18,6 +17,9 @@ class PerfilAcceso(models.Model):
             "Gestión de perfiles de acceso al sistema (Público, Privado, Admin)."
         )
 
+    def __str__(self):
+        return self.nombre
+
 
 class Usuario(models.Model):
     rut = models.CharField("RUT", max_length=12, unique=True)
@@ -29,6 +31,9 @@ class Usuario(models.Model):
     habilitado = models.BooleanField(str_habilitado, default=True)
     created_at = models.DateTimeField(str_fecha_creacion, auto_now_add=True)
     updated_at = models.DateTimeField(str_fecha_actualizacion, auto_now=True)
+
+    def __str__(self):
+        return f"{self.nombre} ({self.rut})"
 
 
 class Publicacion(models.Model):
@@ -52,6 +57,12 @@ class Publicacion(models.Model):
     created_at = models.DateTimeField(str_fecha_creacion, auto_now_add=True)
     updated_at = models.DateTimeField(str_fecha_actualizacion, auto_now=True)
 
+    def __str__(self):
+        resumen = (
+            f"{self.contenido[:40]}..." if len(self.contenido) > 40 else self.contenido
+        )
+        return f"#{self.id} - {self.autor.nombre}: {resumen}"
+
 
 class Interaccion(models.Model):
     TIPO_CHOICES = [
@@ -71,6 +82,9 @@ class Interaccion(models.Model):
     class Meta:
         db_table_comment = "Registro de operaciones diarias e interacciones que afectan a la comunidad."
 
+    def __str__(self):
+        return f"{self.tipo_interaccion} de {self.usuario.nombre} en Publicación #{self.publicacion.id}"
+
 
 class RegistroAuditoria(models.Model):
     usuario_responsable = models.ForeignKey(
@@ -87,3 +101,6 @@ class RegistroAuditoria(models.Model):
         db_table_comment = (
             "Bitácora para auditoría de cambios de estado y situaciones excepcionales."
         )
+
+    def __str__(self):
+        return f"[{self.fecha_evento:%Y-%m-%d %H:%M}] {self.accion_realizada} ({self.tabla_afectada} #{self.id_registro_afectado})"

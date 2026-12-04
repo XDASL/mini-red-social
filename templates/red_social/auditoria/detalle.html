@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Detalle de Auditoría{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 650px;">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Evento de Auditoría #{{ registro.id }}</h5>
+        <a href="{% url 'auditoria_lista' %}" class="btn btn-sm btn-outline-secondary">Volver a la bitácora</a>
+    </div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Fecha y Hora:</dt>
+            <dd class="col-sm-8">{{ registro.fecha_evento|date:"d/m/Y H:i:s" }}</dd>
+
+            <dt class="col-sm-4">Acción Realizada:</dt>
+            <dd class="col-sm-8">{{ registro.accion_realizada }}</dd>
+
+            <dt class="col-sm-4">Entidad Afectada:</dt>
+            <dd class="col-sm-8">{{ registro.tabla_afectada }}</dd>
+
+            <dt class="col-sm-4">ID Registro Afectado:</dt>
+            <dd class="col-sm-8">#{{ registro.id_registro_afectado }}</dd>
+
+            <dt class="col-sm-4">Usuario Responsable:</dt>
+            <dd class="col-sm-8">{{ registro.usuario_responsable|default:"Sistema / Administrador" }}</dd>
+
+            <dt class="col-sm-4">Detalle:</dt>
+            <dd class="col-sm-8">{{ registro.detalle|default:"Sin detalle adicional" }}</dd>
+        </dl>
+    </div>
+</div>
+{% endblock %}

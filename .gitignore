@@ -3,9 +3,15 @@ venv/
 env/
 .venv/
 
+# Variables de entorno
+.env
+
 # Archivos compilados de Python
 __pycache__/
 *.pyc
 
-# Base de datos local (por si acaso)
+# Bases de datos locales
 db.sqlite3
+
+# Archivos estáticos recolectados
+staticfiles/
