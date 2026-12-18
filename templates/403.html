@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso Denegado (403) | Mini-red Social{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-7 col-lg-6">
+        <div class="card shadow-sm border-danger text-center">
+            <div class="card-header bg-danger text-white py-3">
+                <h5 class="mb-0 fw-bold">Error 403 &bull; Acceso Denegado</h5>
+            </div>
+            <div class="card-body p-4">
+                <h1 class="display-4 fw-bold" style="color: #d11141;">403</h1>
+                <p class="fs-5 fw-semibold mb-2">Permisos insuficientes</p>
+                <p class="text-muted mb-3">
+                    {% if exception %}
+                        {{ exception }}
+                    {% else %}
+                        No tienes los permisos necesarios para acceder o ejecutar esta acción.
+                    {% endif %}
+                </p>
+
+                {% if request.user.is_authenticated %}
+                <div class="alert alert-light border small mb-4">
+                    Sesión actual: <strong>{{ request.user.username }}</strong>.
+                    Contacta a un administrador si necesitas permisos adicionales.
+                </div>
+                {% endif %}
+
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="{% url 'bienvenida' %}" class="btn text-white fw-semibold"
+                        style="background-color: #d11141;">
+                        Volver al Inicio
+                    </a>
+                    {% if request.user.is_authenticated %}
+                    <form method="post" action="{% url 'logout' %}" class="d-inline m-0">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-dark">
+                            Cerrar Sesión y Cambiar de Usuario
+                        </button>
+                    </form>
+                    {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-dark">
+                        Iniciar Sesión
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

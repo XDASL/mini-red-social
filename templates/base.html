@@ -37,8 +37,38 @@
                         <a class="nav-link" href="{% url 'auditoria_lista' %}">Auditoría</a>
                     </li>
                 </ul>
-                <div class="d-flex">
-                    <a href="/api/" class="btn btn-outline-light btn-sm" target="_blank">API REST</a>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-lg-0">
+                    <a href="{% url 'schema-swagger-ui' %}" class="btn btn-outline-light btn-sm" target="_blank">
+                        Swagger
+                    </a>
+                    <a href="{% url 'schema-redoc' %}" class="btn btn-outline-light btn-sm" target="_blank">
+                        ReDoc
+                    </a>
+                    <a href="/api/" class="btn btn-outline-light btn-sm" target="_blank">
+                        API REST
+                    </a>
+
+                    {% if user.is_authenticated %}
+                        {% if user.is_staff %}
+                        <a href="/admin/" class="btn btn-light btn-sm fw-semibold text-dark" target="_blank">
+                            Admin
+                        </a>
+                        {% endif %}
+                        <span class="badge bg-dark bg-opacity-50 px-2 py-2">
+                            {{ user.username }}
+                        </span>
+                        <form method="post" action="{% url 'logout' %}" class="d-inline m-0">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-warning btn-sm fw-semibold">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-light btn-sm fw-semibold" style="color: #d11141;">
+                            Iniciar sesión
+                        </a>
+                    {% endif %}
                 </div>
             </div>
         </div>
@@ -47,7 +77,7 @@
     <main class="container my-4 flex-grow-1">
         {% if messages %}
         {% for message in messages %}
-        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show" role="alert">
             {{ message }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -59,7 +89,7 @@
 
     <footer class="bg-white border-top py-3 mt-auto">
         <div class="container text-center text-muted small">
-            Mini-red Social &bull; Programación Backend (Django CBV + DRF)
+            Mini-red Social &bull; Programación Backend (Django CBV + DRF + drf-yasg)
         </div>
     </footer>
 

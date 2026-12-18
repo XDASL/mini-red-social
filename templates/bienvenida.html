@@ -10,16 +10,42 @@
             Sistema central de gestión web y API REST. Administra perfiles de acceso, usuarios, publicaciones,
             interacciones y consulta la bitácora de auditoría del sistema.
         </p>
-        <div class="d-flex flex-wrap gap-2 mt-3">
+
+        {% if user.is_authenticated %}
+        <div class="alert alert-success d-inline-flex align-items-center gap-2 py-2 px-3 small mb-3">
+            <span>Sesión activa como <strong>{{ user.username }}</strong></span>
+            {% if user.is_superuser %}
+            <span class="badge bg-dark">Superusuario</span>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="alert alert-light border d-inline-flex align-items-center gap-2 py-2 px-3 small mb-3">
+            <span>Vista pública. Inicia sesión para acceder a los módulos protegidos.</span>
+        </div>
+        {% endif %}
+
+        <div class="d-flex flex-wrap gap-2 mt-2">
+            {% if not user.is_authenticated %}
+            <a href="{% url 'login' %}" class="btn text-white fw-semibold" style="background-color: #d11141;">
+                Iniciar Sesión
+            </a>
+            {% else %}
             <a href="{% url 'publicacion_lista' %}" class="btn text-white fw-semibold"
                 style="background-color: #d11141;">
                 Ir a Publicaciones
             </a>
+            {% endif %}
             <a href="{% url 'usuario_lista' %}" class="btn btn-outline-dark">
                 Gestionar Usuarios
             </a>
             <a href="/api/" class="btn btn-outline-secondary">
                 Explorar API REST
+            </a>
+            <a href="{% url 'schema-swagger-ui' %}" class="btn btn-outline-success" target="_blank">
+                Swagger UI
+            </a>
+            <a href="{% url 'schema-redoc' %}" class="btn btn-outline-primary" target="_blank">
+                ReDoc
             </a>
         </div>
     </div>
@@ -62,8 +88,9 @@
                 <h5 class="card-title">Interacciones</h5>
                 <p class="display-6 fw-bold text-dark">{{ total_interacciones }}</p>
                 <p class="card-text text-muted small">Me gusta, comentarios y compartidos registrados.</p>
-                <a href="{% url 'interaccion_lista' %}" class="btn btn-sm btn-outline-danger">Gestionar
-                    Interacciones</a>
+                <a href="{% url 'interaccion_lista' %}" class="btn btn-sm btn-outline-danger">
+                    Gestionar Interacciones
+                </a>
             </div>
         </div>
     </div>

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar Sesión | Mini-red Social{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-header text-white text-center py-3" style="background-color: #d11141;">
+                <h4 class="mb-0 fw-bold">Iniciar Sesión</h4>
+                <small class="opacity-75">Acceso mediante sesiones de Django</small>
+            </div>
+            <div class="card-body p-4">
+
+                {% if next %}
+                <div class="alert alert-info small py-2">
+                    Inicia sesión para continuar hacia la ruta protegida solicitada.
+                </div>
+                {% endif %}
+
+                {% if form.errors %}
+                <div class="alert alert-danger small py-2">
+                    Usuario o contraseña incorrectos. Verifica tus credenciales e intenta nuevamente.
+                </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'login' %}" novalidate>
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ next }}">
+
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label fw-semibold">Usuario</label>
+                        <input
+                            type="text"
+                            name="username"
+                            id="id_username"
+                            class="form-control"
+                            value="{{ form.username.value|default_if_none:'' }}"
+                            placeholder="Ingresa tu usuario"
+                            autocomplete="username"
+                            required
+                            autofocus
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="id_password" class="form-label fw-semibold">Contraseña</label>
+                        <input
+                            type="password"
+                            name="password"
+                            id="id_password"
+                            class="form-control"
+                            placeholder="Ingresa tu contraseña"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn text-white fw-semibold" style="background-color: #d11141;">
+                            Entrar al Sistema
+                        </button>
+                        <a href="{% url 'bienvenida' %}" class="btn btn-outline-secondary btn-sm">
+                            Volver al inicio
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
